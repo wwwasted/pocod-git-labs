@@ -1,4 +1,4 @@
-# Модульные тесты менеджера задач.
+﻿# Модульные тесты менеджера задач.
 import os
 import sys
 
@@ -51,3 +51,9 @@ def test_summary():
     ]
     assert task_manager.count_done(tasks) == 1
     assert task_manager.summary(tasks) == "Всего: 2, выполнено: 1"
+
+
+def test_count_done_empty():
+    # Пустой список задач.
+    assert task_manager.count_done([]) == 0
+
