@@ -85,6 +85,20 @@ def format_task(task):
     return f"{task['id']}. [{mark}] {task['title']}"
 
 
+def count_done(tasks):
+    """Считает, сколько задач выполнено."""
+    # Складываем единицы для выполненных задач.
+    return sum(1 for task in tasks if task["done"])
+
+
+def summary(tasks):
+    """Возвращает короткую строку со статистикой по задачам."""
+    # Всего задач и сколько из них выполнено.
+    total = len(tasks)
+    done = count_done(tasks)
+    return f"Всего: {total}, выполнено: {done}"
+
+
 def main(argv=None):
     """Точка входа для командной строки."""
     # Аргументы можно передать из тестов или взять из sys.argv.
@@ -104,8 +118,11 @@ def main(argv=None):
         print(f"Добавлена задача: {format_task(task)}")
     elif command == "list":
         # Выводим все задачи.
-        for task in list_tasks():
+        tasks = list_tasks()
+        for task in tasks:
             print(format_task(task))
+        # В конце показываем статистику.
+        print(summary(tasks))
     elif command == "done":
         # Для done нужен номер задачи.
         if len(args) < 2 or not args[1].isdigit():

@@ -1,4 +1,4 @@
-# Модульные тесты менеджера задач.
+﻿# Модульные тесты менеджера задач.
 import os
 import sys
 
@@ -41,3 +41,19 @@ def test_format_task():
     # Проверяем формат строки.
     assert task_manager.format_task({"id": 1, "title": "Тест", "done": False}) == "1. [-] Тест"
     assert task_manager.format_task({"id": 2, "title": "Готово", "done": True}) == "2. [+] Готово"
+
+
+def test_summary():
+    # Проверяем подсчёт выполненных задач.
+    tasks = [
+        {"id": 1, "title": "Первая", "done": True},
+        {"id": 2, "title": "Вторая", "done": False},
+    ]
+    assert task_manager.count_done(tasks) == 1
+    assert task_manager.summary(tasks) == "Всего: 2, выполнено: 1"
+
+
+def test_count_done_empty():
+    # Пустой список задач.
+    assert task_manager.count_done([]) == 0
+
